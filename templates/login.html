@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Вхід{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}"/>
+{% endblock %}
+
+{% block content %}
+<div class="login-wrap">
+  <div class="login-box">
+    <span class="login-logo">Скрябін</span>
+    <p class="login-subtitle">Авторизація адміністратора</p>
+
+    <form method="post"
+          action="/login{% if request.args.get('next') %}?next={{ request.args.get('next') }}{% endif %}">
+      <div class="form-group">
+        <label class="form-label">Логін</label>
+        <input class="form-input" type="text" name="username" required
+               placeholder="admin" autocomplete="username"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Пароль</label>
+        <input class="form-input" type="password" name="password" required
+               placeholder="••••••••" autocomplete="current-password"/>
+      </div>
+      <button class="btn btn-gold btn-login-submit" type="submit">Увійти</button>
+    </form>
+
+    <p class="login-hint">За замовчуванням: admin / admin123</p>
+  </div>
+</div>
+{% endblock %}

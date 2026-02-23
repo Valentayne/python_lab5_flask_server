@@ -1,0 +1,51 @@
+/* ══════════════════════════════════════════════════════════════════════
+   login.css — стилі сторінки авторизації
+   ══════════════════════════════════════════════════════════════════════ */
+
+.login-wrap {
+  min-height: calc(100vh - 120px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+}
+
+.login-box {
+  width: min(400px, 100%);
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 2.5rem 2rem;
+}
+
+.login-logo {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: 2.5rem;
+  color: var(--gold);
+  text-align: center;
+  display: block;
+  margin-bottom: 1.75rem;
+}
+
+.login-subtitle {
+  font-size: .65rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--dim);
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.login-hint {
+  font-size: .6rem;
+  color: var(--dim);
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+.btn-login-submit {
+  width: 100%;
+  justify-content: center;
+  margin-top: 1.5rem;
+}

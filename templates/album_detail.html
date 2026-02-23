@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}{{ album.title }}{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/album.css') }}"/>
+{% endblock %}
+
+{% block content %}
+<div class="container section-sm">
+  <div style="margin-bottom:2rem">
+    <a class="btn btn-ghost btn-sm" href="/albums">← Всі альбоми</a>
+  </div>
+
+  <div class="detail-header">
+    <!-- Обкладинка -->
+    <div class="cover-wrap">
+      {% if album.cover_url %}
+        <img src="{{ album.cover_url }}" alt="{{ album.title }}"
+             onerror="this.outerHTML='<div class=cover-ph>{{ album.title[0] }}</div>'"/>
+      {% else %}
+        <div class="cover-ph">{{ album.title[0] }}</div>
+      {% endif %}
+    </div>
+
+    <!-- Мета-інформація -->
+    <div>
+      <span class="year-pill">{{ album.year or '—' }}</span>
+      <h1 class="album-title">{{ album.title }}</h1>
+      <p class="album-desc">{{ album.description or 'Опис відсутній.' }}</p>
+
+      {% if current_user() %}
+      <div class="album-actions">
+        <a class="btn btn-outline btn-sm" href="/albums/{{ album.slug }}/edit">✏ Редагувати</a>
+        <form class="del-form" action="/albums/{{ album.slug }}/delete" method="post"
+              data-confirm="Видалити «{{ album.title }}»? Цю дію не можна скасувати.">
+          <button class="btn btn-danger btn-sm">✕ Видалити</button>
+        </form>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Треклист -->
+  <div class="tracklist">
+    <p class="tracklist-label">Треклист</p>
+    {% if tracks %}
+      {% for t in tracks %}
+      <div class="track">
+        <span class="track-num">{{ loop.index }}</span>
+        <span class="track-name">{{ t }}</span>
+        <span class="track-ico">♪</span>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p style="font-size:.75rem;color:var(--dim)">Треклист не вказано.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

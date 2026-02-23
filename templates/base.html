@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>{% block title %}Скрябін{% endblock %} — Офіційний сайт</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Unbounded:wght@300;400;700;900&display=swap" rel="stylesheet"/>
+
+<!-- Глобальні стилі -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}"/>
+
+<!-- Стилі конкретної сторінки -->
+{% block page_css %}{% endblock %}
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-logo" href="/">Скрябін</a>
+  <div class="nav-links">
+    <a class="nav-link {% if request.endpoint == 'index' %}active{% endif %}"
+       href="/">Головна</a>
+    <a class="nav-link {% if request.endpoint in ('albums_page','album_detail','album_new','album_edit') %}active{% endif %}"
+       href="/albums">Альбоми</a>
+    <a class="nav-link {% if request.endpoint == 'history_page' %}active{% endif %}"
+       href="/history">Історія</a>
+    <a class="nav-link {% if request.endpoint == 'about_page' %}active{% endif %}"
+       href="/about">Про проект</a>
+  </div>
+  <div class="nav-right">
+    {% if current_user() %}
+      <span class="nav-user">{{ current_user() }}</span>
+      <a class="btn btn-ghost btn-sm" href="/logout">Вийти</a>
+    {% else %}
+      <a class="btn btn-outline btn-sm" href="/login">Увійти</a>
+    {% endif %}
+  </div>
+</nav>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-wrap">
+      {% for cat, msg in messages %}
+        <div class="flash {{ cat }}">{{ msg }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<footer>
+  <span class="footer-logo">Скрябін</span>
+  © 2024 — Пам'ять Кузьми живе у серцях України
+</footer>
+
+<!-- Глобальний JS -->
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+<!-- JS конкретної сторінки -->
+{% block page_js %}{% endblock %}
+
+</body>
+</html>

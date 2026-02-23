@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Про проект{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}"/>
+{% endblock %}
+
+{% block content %}
+<div class="container section">
+  <p class="tag">Інформація</p>
+  <h1 class="heading">Про проект</h1>
+  <div class="rule"></div>
+
+  <div class="about-grid" style="margin-top:3rem">
+    <div class="about-text">
+      <p>
+        Цей сайт присвячений легендарному українському гурту «Скрябін» та його незабутньому
+        соліст Андрію Кузьменку — Кузьмі Скрябіну. Проект створено з любов'ю до його творчості
+        та з метою зберегти пам'ять про видатного митця для нових поколінь.
+      </p>
+      <p>
+        Наша місія — зберегти та популяризувати творчу спадщину «Скрябіна», познайомити
+        молоде покоління з унікальним музичним світом Кузьми та надихнути на відкриття
+        справжнього українського рок-н-ролу.
+      </p>
+      <p>
+        Проект підтримується волонтерами та фанатами гурту з усієї України.
+        Якщо ви хочете долучитися — пишіть нам.
+      </p>
+    </div>
+
+    <div class="stats-grid">
+      {% for f in facts %}
+      <div class="stat">
+        <div class="stat-num">{{ f.value }}</div>
+        <div class="stat-lbl">{{ f.label }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="kuzma-quote">
+    <p class="quote-text">
+      «Я вірю в те, що ми ще будемо пити горілку на Марсі.
+      Українці — такий народ, що може все.»
+    </p>
+    <p class="quote-author">— Андрій Кузьменко (Кузьма Скрябін)</p>
+  </div>
+</div>
+{% endblock %}

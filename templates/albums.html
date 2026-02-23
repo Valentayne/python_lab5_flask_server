@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Альбоми{% endblock %}
+
+{% block content %}
+<div class="container section">
+  <p class="tag">Дискографія</p>
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+    <h1 class="heading">Всі альбоми</h1>
+    {% if current_user() %}
+      <a class="btn btn-gold" href="/albums/new">+ Додати альбом</a>
+    {% endif %}
+  </div>
+  <div class="rule"></div>
+  <p style="font-size:.65rem;color:var(--muted);margin-bottom:1rem">{{ albums|length }} альбомів</p>
+
+  <div class="album-grid">
+    {% for a in albums %}
+    <div class="album-card card">
+      <a href="/albums/{{ a.slug }}">
+        <div class="album-thumb">
+          {% if a.cover_url %}
+            <img src="{{ a.cover_url }}" alt="{{ a.title }}"
+                 onerror="this.outerHTML='<span class=album-thumb-ph>{{ a.title[0] }}</span>'"/>
+          {% else %}
+            <span class="album-thumb-ph">{{ a.title[0] }}</span>
+          {% endif %}
+          <span class="album-year-badge">{{ a.year or '—' }}</span>
+        </div>
+        <div class="album-body">
+          <h3>{{ a.title }}</h3>
+          <span class="year">{{ a.year or '' }}</span>
+        </div>
+      </a>
+      {% if current_user() %}
+      <div class="album-admin-btns">
+        <a class="btn btn-gold btn-sm" href="/albums/{{ a.slug }}/edit" title="Редагувати">✏</a>
+        <form class="del-form" action="/albums/{{ a.slug }}/delete" method="post"
+              data-confirm="Видалити «{{ a.title }}»?">
+          <button class="btn btn-danger btn-sm" title="Видалити">✕</button>
+        </form>
+      </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

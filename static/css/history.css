@@ -1,0 +1,48 @@
+/* ══════════════════════════════════════════════════════════════════════
+   history.css — стилі сторінки «Історія гурту»
+   ══════════════════════════════════════════════════════════════════════ */
+
+.timeline {
+  position: relative;
+  padding-left: 3.5rem;
+  margin-top: 2.5rem;
+  max-width: 700px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: .5rem;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--gold), rgba(201, 168, 76, .1));
+}
+
+.tl-item { position: relative; margin-bottom: 2.75rem; }
+
+.tl-dot {
+  position: absolute;
+  left: -3.1rem;
+  top: .35rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, .15);
+}
+
+.tl-year {
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  color: var(--gold);
+  margin-bottom: .35rem;
+}
+
+.tl-event {
+  font-size: .76rem;
+  color: var(--muted);
+  line-height: 1.9;
+}

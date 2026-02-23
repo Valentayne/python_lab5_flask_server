@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Історія гурту{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/history.css') }}"/>
+{% endblock %}
+
+{% block content %}
+<div class="container section">
+  <p class="tag">Хронологія</p>
+  <h1 class="heading">Історія гурту</h1>
+  <div class="rule"></div>
+  <p style="font-size:.74rem;color:var(--muted);max-width:600px;line-height:2;margin-bottom:1rem">
+    Від заснування у маленькому Стрию до статусу легенди української музики —
+    шлях, що назавжди вписав «Скрябін» в культурну ДНК нашої країни.
+  </p>
+
+  <div class="timeline">
+    {% for e in events %}
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <p class="tl-year">{{ e.year }}</p>
+      <p class="tl-event">{{ e.event }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

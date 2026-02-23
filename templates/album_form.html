@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}{% if album %}Редагувати альбом{% else %}Новий альбом{% endif %}{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/album.css') }}"/>
+{% endblock %}
+
+{% block content %}
+<div class="container section-sm">
+  <div style="margin-bottom:2rem">
+    {% if album %}
+      <a class="btn btn-ghost btn-sm" href="/albums/{{ album.slug }}">← До альбому</a>
+    {% else %}
+      <a class="btn btn-ghost btn-sm" href="/albums">← До альбомів</a>
+    {% endif %}
+  </div>
+
+  <p class="tag">{% if album %}Редагування{% else %}Новий альбом{% endif %}</p>
+  <h1 class="heading" style="margin-bottom:2rem">
+    {% if album %}{{ album.title }}{% else %}Додати альбом{% endif %}
+  </h1>
+  <div class="rule"></div>
+
+  <div class="form-wrap" style="margin-top:2.5rem">
+
+    <!-- Попередній перегляд обкладинки -->
+    <div style="margin-bottom:2rem">
+      {% if album and album.cover_url %}
+        <img id="cover-preview" src="{{ album.cover_url }}" alt="Обкладинка"
+             style="width:140px;aspect-ratio:1;object-fit:cover;border-radius:var(--radius);border:1px solid var(--border)"/>
+        <div id="cover-placeholder" class="cover-ph"
+             style="width:140px;display:none">{{ album.title[0] if album else '?' }}</div>
+      {% else %}
+        <img id="cover-preview" src="" alt="Обкладинка"
+             style="width:140px;aspect-ratio:1;object-fit:cover;border-radius:var(--radius);border:1px solid var(--border);display:none"/>
+        <div id="cover-placeholder" class="cover-ph" style="width:140px">?</div>
+      {% endif %}
+    </div>
+
+    <form method="post"
+          action="{% if album %}/albums/{{ album.slug }}/edit{% else %}/albums/new{% endif %}">
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Назва *</label>
+          <input class="form-input" type="text" name="title" required
+                 value="{{ album.title if album else '' }}"
+                 placeholder="Назва альбому"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Рік</label>
+          <input class="form-input" type="number" name="year"
+                 min="1980" max="2099"
+                 value="{{ album.year if album and album.year else '' }}"
+                 placeholder="1993"/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Опис</label>
+        <textarea class="form-textarea" name="description" rows="4"
+                  placeholder="Короткий опис альбому…">{{ album.description if album else '' }}</textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">URL обкладинки</label>
+        <input class="form-input" type="url" name="cover_url" id="cover-url-input"
+               value="{{ album.cover_url if album else '' }}"
+               placeholder="https://example.com/cover.jpg"/>
+        <p class="form-hint">Пряме посилання на зображення (jpg, png, webp)</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">
+          Треклист
+          <span id="track-count" style="margin-left:.5rem;color:var(--gold);font-weight:400"></span>
+        </label>
+        <textarea class="form-textarea" name="tracklist" id="tracklist-input" rows="8"
+                  placeholder="Кожен трек з нового рядка:&#10;Трек 1&#10;Трек 2&#10;Трек 3…">{{ tracks_str if tracks_str else '' }}</textarea>
+        <p class="form-hint">Кожен трек — окремий рядок</p>
+      </div>
+
+      <div class="form-actions">
+        {% if album %}
+          <a class="btn btn-ghost" href="/albums/{{ album.slug }}">Скасувати</a>
+        {% else %}
+          <a class="btn btn-ghost" href="/albums">Скасувати</a>
+        {% endif %}
+        <button class="btn btn-gold" type="submit">
+          {% if album %}💾 Зберегти зміни{% else %}✚ Створити альбом{% endif %}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block page_js %}
+<script src="{{ url_for('static', filename='js/album_form.js') }}"></script>
+{% endblock %}

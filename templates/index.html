@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Головна{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}"/>
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Українська музична легенда</p>
+    <h1 class="hero-title">Скря<span class="accent">бін</span></h1>
+    <p class="hero-dates">1989 &nbsp;—&nbsp; 2015 &nbsp;—&nbsp; Назавжди</p>
+    <p class="hero-sub">Музика, що змінила українську рок-сцену назавжди</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="/albums">Дискографія</a>
+      <a class="btn btn-outline" href="/history">Наша Історія</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Гортайте</div>
+</section>
+
+<section class="strip">
+  <div class="container">
+    <p class="tag">Дискографія</p>
+    <h2 class="heading" style="margin-bottom:2rem">Альбоми</h2>
+  </div>
+  <div class="strip-scroll">
+    {% for a in albums %}
+    <a class="strip-card" href="/albums/{{ a.slug }}">
+      <div class="strip-thumb">
+        {% if a.cover_url %}
+          <img src="{{ a.cover_url }}" alt="{{ a.title }}"
+               onerror="this.outerHTML='<span class=strip-ph>{{ a.title[0] }}</span>'"/>
+        {% else %}
+          <span class="strip-ph">{{ a.title[0] }}</span>
+        {% endif %}
+      </div>
+      <div class="strip-body">
+        <h4>{{ a.title }}</h4>
+        <span>{{ a.year or '' }}</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

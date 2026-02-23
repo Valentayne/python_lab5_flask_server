@@ -1,0 +1,174 @@
+/* ══════════════════════════════════════════════════════════════════════
+   home.css — стилі головної сторінки (Hero + стрічка альбомів)
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ─── Hero ───────────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: calc(100vh - 62px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 2rem 6rem;
+}
+
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 35%, rgba(201, 168, 76, .07) 0%, transparent 70%),
+    linear-gradient(180deg, #080808 0%, #0d0a04 55%, #080808 100%);
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(0deg,  transparent, transparent 79px, rgba(201, 168, 76, .03) 80px),
+    repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(201, 168, 76, .02) 80px);
+}
+
+.hero-inner { position: relative; z-index: 1; }
+
+.hero-eyebrow {
+  font-size: .58rem;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: .75;
+  margin-bottom: 2rem;
+}
+
+.hero-title {
+  font-family: var(--f-display);
+  font-size: clamp(5.5rem, 16vw, 13rem);
+  font-weight: 700;
+  font-style: italic;
+  line-height: .88;
+  color: var(--text);
+  position: relative;
+  display: inline-block;
+}
+
+.hero-title .accent { color: var(--gold); }
+
+.hero-title::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  opacity: .4;
+}
+
+.hero-dates {
+  font-size: .6rem;
+  letter-spacing: 5px;
+  color: var(--gold);
+  opacity: .5;
+  margin-top: 2rem;
+}
+
+.hero-sub {
+  font-size: .7rem;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+  max-width: 400px;
+  line-height: 2.1;
+  margin: 1.5rem auto 0;
+  font-weight: 300;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 3rem;
+}
+
+/* ─── Scroll Hint ────────────────────────────────────────────────── */
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: .52rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--dim);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .6rem;
+  animation: scrollBounce 2.5s ease-in-out infinite;
+}
+
+.scroll-hint::after {
+  content: '';
+  width: 1px;
+  height: 38px;
+  background: linear-gradient(to bottom, var(--dim), transparent);
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ─── Album Strip ────────────────────────────────────────────────── */
+.strip {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 4rem 0;
+}
+
+.strip-scroll {
+  display: flex;
+  gap: 1.4rem;
+  overflow-x: auto;
+  padding: 0 2rem 1rem;
+  scrollbar-width: thin;
+}
+.strip-scroll::-webkit-scrollbar { height: 3px; }
+
+.strip-card {
+  flex: 0 0 175px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color .2s, transform .2s;
+  cursor: pointer;
+}
+.strip-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+
+.strip-thumb {
+  width: 175px;
+  height: 175px;
+  background: linear-gradient(135deg, #1a1508, #0d0d0d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.strip-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+.strip-ph {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: 3.5rem;
+  color: rgba(201, 168, 76, .15);
+}
+
+.strip-body { padding: .75rem .9rem; }
+.strip-body h4   { font-size: .75rem; font-weight: 700; margin-bottom: .15rem; }
+.strip-body span { font-size: .6rem; color: var(--gold); }
